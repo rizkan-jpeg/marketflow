@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketFlow — Marketing Dashboard</title>
+<meta name="description" content="MarketFlow: a marketing dashboard concept with KPIs, charts, campaigns and a content calendar. Dummy data.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" id="rail">
+    <a class="brand" href="#overview"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#ff5b1f"/><path d="M6 18c3 0 4-8 8-8s5 8 8 8" fill="none" stroke="#121212" stroke-width="2.6" stroke-linecap="round"/></svg>MarketFlow</a>
+    <p class="ws">Workspace<br><b>Kopi Senja Co.</b> <span>demo</span></p>
+    <nav aria-label="Main">
+      <a href="#overview" data-route="overview"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Overview</a>
+      <a href="#calendar" data-route="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Content calendar</a>
+      <a href="#campaigns" data-route="campaigns"><svg viewBox="0 0 24 24"><path d="M3 11v2a2 2 0 0 0 2 2h1l4 4V5L6 9H5a2 2 0 0 0-2 2zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></svg>Campaigns</a>
+    </nav>
+    <div class="rail-foot"><p>All numbers are generated sample data.</p><button id="reset" class="ghost-sm">Reset demo data</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><p class="crumb" id="crumb">Overview</p><h1 id="title">Good morning, Rizkan</h1></div>
+      <div class="top-r">
+        <div class="seg" role="group" aria-label="Date range" id="range">
+          <button data-days="7">7D</button><button data-days="30" aria-pressed="true">30D</button><button data-days="90">90D</button>
+        </div>
+        <button class="btn" id="new-post"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New post</span></button>
+      </div>
+    </header>
+
+    <!-- Overview -->
+    <section class="view" id="v-overview">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <article class="card wide">
+          <header class="card-h"><div><h2>Traffic &amp; conversions</h2><p class="muted" id="traffic-sub"></p></div><div class="legend"><i class="l1"></i>Sessions <i class="l2"></i>Conversions</div></header>
+          <div class="chart-box tall"><canvas id="c-traffic" aria-label="Line chart of sessions and conversions"></canvas></div>
+        </article>
+        <article class="card">
+          <header class="card-h"><h2>Traffic sources</h2></header>
+          <div class="chart-box"><canvas id="c-sources" aria-label="Doughnut chart of traffic sources"></canvas></div>
+          <ul class="src-list" id="src-list"></ul>
+        </article>
+      </div>
+      <div class="grid-2 rev">
+        <article class="card">
+          <header class="card-h"><h2>Engagement by channel</h2></header>
+          <div class="chart-box"><canvas id="c-channels" aria-label="Bar chart of engagement rate by channel"></canvas></div>
+        </article>
+        <article class="card wide">
+          <header class="card-h"><h2>Top content</h2><a class="link" href="#calendar">Open calendar →</a></header>
+          <table class="tbl"><thead><tr><th>Post</th><th>Channel</th><th class="r">Reach</th><th class="r">Eng. rate</th></tr></thead><tbody id="top-posts"></tbody></table>
+        </article>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section class="view" id="v-calendar" hidden>
+      <div class="cal-bar">
+        <div class="cal-nav"><button class="icon" id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button class="icon" id="next" aria-label="Next month">›</button><button class="ghost-sm" id="today-btn">Today</button></div>
+        <div class="chips" id="ch-filter" role="group" aria-label="Filter channel"></div>
+      </div>
+      <div class="cal" id="cal"></div>
+      <p class="muted small">Click a day to plan a post, or a post to edit it. Posts are saved in this browser.</p>
+    </section>
+
+    <!-- Campaigns -->
+    <section class="view" id="v-campaigns" hidden>
+      <div class="camp-grid" id="camps"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="post-dlg" aria-labelledby="pd-title">
+  <form id="post-form" novalidate>
+    <header class="dlg-h"><h2 id="pd-title">New post</h2><button type="button" class="icon" data-x aria-label="Close">✕</button></header>
+    <div class="dlg-b">
+      <label class="fld"><span>Title *</span><input name="title" maxlength="80" placeholder="e.g. Behind the roast — reel"><small class="er"></small></label>
+      <div class="two">
+        <label class="fld"><span>Date *</span><input name="date" type="date"><small class="er"></small></label>
+        <label class="fld"><span>Time</span><input name="time" type="time" value="10:00"></label>
+      </div>
+      <div class="two">
+        <label class="fld"><span>Channel</span><select name="channel"></select></label>
+        <label class="fld"><span>Status</span><select name="status"><option>Idea</option><option>Draft</option><option>Scheduled</option><option>Published</option></select></label>
+      </div>
+      <label class="fld"><span>Caption / notes</span><textarea name="notes" rows="3" maxlength="500"></textarea></label>
+    </div>
+    <footer class="dlg-f"><button type="button" class="ghost-sm danger" id="del-post" hidden>Delete</button><span></span><button type="button" class="ghost-sm" data-x>Cancel</button><button class="btn" type="submit">Save post</button></footer>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
