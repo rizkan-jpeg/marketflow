@@ -4,7 +4,7 @@ A marketing dashboard for a fictional coffee brand: KPIs, charts, campaigns and 
 
 ![Screenshot](docs/desktop-01-overview.png)
 
-**Live demo:** not deployed yet. GitHub Pages is planned.
+**Live demo:** [https://rizkan-jpeg.github.io/marketflow/](https://rizkan-jpeg.github.io/marketflow/)
 
 ## Features
 
@@ -24,7 +24,7 @@ HTML · CSS · vanilla JavaScript · Chart.js 4 (CDN) · Google Fonts (Geist, Ge
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/marketflow.git
+git clone https://github.com/rizkan-jpeg/marketflow.git
 cd marketflow
 python3 -m http.server 8000
 ```
